@@ -101,7 +101,7 @@ func (s *Server) deletePair(w http.ResponseWriter, r *http.Request) {
 func (s *Server) stats(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, model.Stats{
 		Requests:      s.Requests(),
-		Keys:          len(s.store.Snapshot()),
+		Keys:          s.store.Len(),
 		UptimeSeconds: int64(time.Since(s.started).Seconds()),
 	})
 }

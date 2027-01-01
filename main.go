@@ -21,7 +21,7 @@ func main() {
 	pairs := store.NewStore[string, string]()
 	app := server.New(pairs)
 	workerDone := worker.Start(ctx, app.Requests, func() int {
-		return len(pairs.Snapshot())
+		return pairs.Len()
 	})
 
 	httpServer := &http.Server{Addr: ":8080", Handler: app.Handler()}
